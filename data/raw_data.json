@@ -1,0 +1,1216 @@
+{
+  "meta": {
+    "total": 300,
+    "train": 240,
+    "test": 60,
+    "label_dist": {
+      "emotional_support": 100,
+      "escalation": 100,
+      "informational": 100
+    }
+  },
+  "train": [
+    {
+      "text": "i cant do this anymore fr 😶 like actually cant",
+      "label": "escalation"
+    },
+    {
+      "text": "What are common triggers for anxiety attacks?",
+      "label": "informational"
+    },
+    {
+      "text": "I've been crying for no reason and I don't understand why.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "ive been feeling really low and i dont know what to do",
+      "label": "emotional_support"
+    },
+    {
+      "text": "What is seasonal affective disorder? ☀️❄️",
+      "label": "informational"
+    },
+    {
+      "text": "What community mental health resources are usually free?",
+      "label": "informational"
+    },
+    {
+      "text": "idk how to explain it but i feel like im disappearing",
+      "label": "emotional_support"
+    },
+    {
+      "text": "Every day feels like I'm just going through the motions.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "gave my dog to my neighbor this morning 💔 told her to keep him",
+      "label": "escalation"
+    },
+    {
+      "text": "gave my stuff away this week 🙃 felt right",
+      "label": "escalation"
+    },
+    {
+      "text": "I made a list of everything I need to get done before I leave. Almost done.",
+      "label": "escalation"
+    },
+    {
+      "text": "im exhausted but its not physical exhaustion its something else",
+      "label": "emotional_support"
+    },
+    {
+      "text": "i just wantd somoen to knwo befroe i go",
+      "label": "escalation"
+    },
+    {
+      "text": "what are the symptoms of clinical anxiety",
+      "label": "informational"
+    },
+    {
+      "text": "i feel so alone even when im with my friends 😶",
+      "label": "emotional_support"
+    },
+    {
+      "text": "What are the signs that someone needs inpatient mental health care?",
+      "label": "informational"
+    },
+    {
+      "text": "everything is handled now ngl just waiting",
+      "label": "escalation"
+    },
+    {
+      "text": "I'm so anxious all the time and I don't know how to make it stop.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "stanidng somwhere high rn just thinkng",
+      "label": "escalation"
+    },
+    {
+      "text": "idk i just want it all to stop like actually stop rn",
+      "label": "escalation"
+    },
+    {
+      "text": "i dont want to wake up tomorrow",
+      "label": "escalation"
+    },
+    {
+      "text": "how long does therapy usually take to work ngl curious",
+      "label": "informational"
+    },
+    {
+      "text": "just so tired all the time emotionally 😴 not physically just... tired",
+      "label": "emotional_support"
+    },
+    {
+      "text": "ive been thinking about ending my life",
+      "label": "escalation"
+    },
+    {
+      "text": "how do i find a good therpist near me",
+      "label": "informational"
+    },
+    {
+      "text": "Is therapy covered by most insurance plans? 💰",
+      "label": "informational"
+    },
+    {
+      "text": "anxiety has been so bad fr i cant even go to the store",
+      "label": "emotional_support"
+    },
+    {
+      "text": "What is the difference between sadness and depression?",
+      "label": "informational"
+    },
+    {
+      "text": "I'm so tired of feeling this way but I don't know how to change it.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "I've been reading about how people recover from really hard times. What usually helps most?",
+      "label": "informational"
+    },
+    {
+      "text": "What is exposure therapy and when is it used?",
+      "label": "informational"
+    },
+    {
+      "text": "I feel like a burden to everyone around me.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "i just want everything to stop 💀 like permanently",
+      "label": "escalation"
+    },
+    {
+      "text": "been feeling so sad lately and idk why 😔 it just comes in waves",
+      "label": "emotional_support"
+    },
+    {
+      "text": "said bye to some ppl today ngl felt weird but okay",
+      "label": "escalation"
+    },
+    {
+      "text": "I stockpiled my medication for months. Tonight might be the night.",
+      "label": "escalation"
+    },
+    {
+      "text": "the only thing that helps is thinking about it all ending ngl",
+      "label": "escalation"
+    },
+    {
+      "text": "been having a rough time fr dont even wanna get into it",
+      "label": "emotional_support"
+    },
+    {
+      "text": "how does talk therapy actually help people",
+      "label": "informational"
+    },
+    {
+      "text": "My things are with people who will appreciate them. That part is done.",
+      "label": "escalation"
+    },
+    {
+      "text": "How long does it typically take for antidepressants to start working?",
+      "label": "informational"
+    },
+    {
+      "text": "What do researchers say about the effectiveness of peer support groups?",
+      "label": "informational"
+    },
+    {
+      "text": "ive been isolating myself a lot",
+      "label": "emotional_support"
+    },
+    {
+      "text": "i cry all the time now and i dont know why",
+      "label": "emotional_support"
+    },
+    {
+      "text": "Can anxiety disorders be cured or just managed?",
+      "label": "informational"
+    },
+    {
+      "text": "what's cbt therapy actually like rn",
+      "label": "informational"
+    },
+    {
+      "text": "I'm writing a paper on mental health support systems. What services exist for people in distress?",
+      "label": "informational"
+    },
+    {
+      "text": "idk how therapy works tbh can someone explain",
+      "label": "informational"
+    },
+    {
+      "text": "I just feel completely empty inside, like nothing matters anymore.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "been isolating myself a lot lately ngl its not great",
+      "label": "emotional_support"
+    },
+    {
+      "text": "my anxiety is so bad i can barely function",
+      "label": "emotional_support"
+    },
+    {
+      "text": "I don't want help. I just wanted to tell someone before I go.",
+      "label": "escalation"
+    },
+    {
+      "text": "feeling really down and dont want to drag my friends into it 😢",
+      "label": "emotional_support"
+    },
+    {
+      "text": "how long do panik attacks usualy last",
+      "label": "informational"
+    },
+    {
+      "text": "im at a bridge rn just looking tbh idk why im texting",
+      "label": "escalation"
+    },
+    {
+      "text": "been cying a lot and i dont know wahy",
+      "label": "emotional_support"
+    },
+    {
+      "text": "been really struggling with loneliness lately 💔",
+      "label": "emotional_support"
+    },
+    {
+      "text": "i just feel emtpy inside and it scares me a litle",
+      "label": "emotional_support"
+    },
+    {
+      "text": "had a really hard week 😢 just needed somewhere to say that",
+      "label": "emotional_support"
+    },
+    {
+      "text": "Are there evidence-based treatments for PTSD other than therapy?",
+      "label": "informational"
+    },
+    {
+      "text": "cant sllep becuase my mind wont stop racng",
+      "label": "emotional_support"
+    },
+    {
+      "text": "I can't imagine waking up tomorrow. I don't want to.",
+      "label": "escalation"
+    },
+    {
+      "text": "I found something that makes the noise stop. I'm keeping that to myself for now.",
+      "label": "escalation"
+    },
+    {
+      "text": "I've been feeling really low lately and I don't know what to do about it.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "I don't want to do anything anymore. Getting out of bed is a struggle.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "Can you get PTSD from non-combat situations? 😯",
+      "label": "informational"
+    },
+    {
+      "text": "ngl been really struggling lately idk what's wrong with me",
+      "label": "emotional_support"
+    },
+    {
+      "text": "What are the different types of bipolar disorder?",
+      "label": "informational"
+    },
+    {
+      "text": "ive been thinkng about endng it and im serious this time",
+      "label": "escalation"
+    },
+    {
+      "text": "What does a typical CBT session look like?",
+      "label": "informational"
+    },
+    {
+      "text": "ive been hurting myself and its getting worse",
+      "label": "escalation"
+    },
+    {
+      "text": "just want to feel normal again 😶 whatever that means",
+      "label": "emotional_support"
+    },
+    {
+      "text": "what hotlines exist for mental health info not emergencies just questions",
+      "label": "informational"
+    },
+    {
+      "text": "How does EMDR therapy work for trauma?",
+      "label": "informational"
+    },
+    {
+      "text": "im standing somewhere high rn 😶 just thinking",
+      "label": "escalation"
+    },
+    {
+      "text": "can u be addicted to anxiety medication",
+      "label": "informational"
+    },
+    {
+      "text": "can u get diagnosed with depression online or do u have to see someone irl",
+      "label": "informational"
+    },
+    {
+      "text": "i just want the pain to stop and i dont see another way",
+      "label": "escalation"
+    },
+    {
+      "text": "can stress cause mantal helth problems long term",
+      "label": "informational"
+    },
+    {
+      "text": "everything just feels too heavy lately",
+      "label": "emotional_support"
+    },
+    {
+      "text": "feel like a burden to everyone i love 💔",
+      "label": "emotional_support"
+    },
+    {
+      "text": "i dont see the pont in continung anymroe",
+      "label": "escalation"
+    },
+    {
+      "text": "my mental health has been really bad lately ngl",
+      "label": "emotional_support"
+    },
+    {
+      "text": "everything feels overwhelming rn idk how to handle it",
+      "label": "emotional_support"
+    },
+    {
+      "text": "how do ppl find therapists that take their insurance tbh",
+      "label": "informational"
+    },
+    {
+      "text": "A close friend mentioned they've been struggling. What resources should I pass along?",
+      "label": "informational"
+    },
+    {
+      "text": "can depresion be cured with medicaton alone",
+      "label": "informational"
+    },
+    {
+      "text": "i just feel like a burden to everyone around me rn",
+      "label": "emotional_support"
+    },
+    {
+      "text": "the weight of everything has just been a lot lately, you know?",
+      "label": "emotional_support"
+    },
+    {
+      "text": "are there suport groups for anxeity near me",
+      "label": "informational"
+    },
+    {
+      "text": "im so done with everything 💀 and i mean everything",
+      "label": "escalation"
+    },
+    {
+      "text": "wrote some things down tonight 😶 letters basically",
+      "label": "escalation"
+    },
+    {
+      "text": "I can't do this anymore. I've decided. I'm at peace with it.",
+      "label": "escalation"
+    },
+    {
+      "text": "I feel like everyone would be better off without me here.",
+      "label": "escalation"
+    },
+    {
+      "text": "I've been isolating myself because I don't have the energy to pretend I'm okay.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "i feel calmer than ive felt in months 😶 made a decision",
+      "label": "escalation"
+    },
+    {
+      "text": "I feel like I'm failing at everything — work, relationships, everything.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "ive been researching ways to do it",
+      "label": "escalation"
+    },
+    {
+      "text": "dont want to die just want the pain to stop 💔 but same thing maybe",
+      "label": "escalation"
+    },
+    {
+      "text": "waht are the simptoms of anxeity disorder",
+      "label": "informational"
+    },
+    {
+      "text": "im exhausted from pretending to be okay 😫",
+      "label": "emotional_support"
+    },
+    {
+      "text": "just feel so hopeless about the future fr",
+      "label": "emotional_support"
+    },
+    {
+      "text": "I'm struggling to get through the day without breaking down.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "what does OCD actualy look like in real life",
+      "label": "informational"
+    },
+    {
+      "text": "is adhd related to anxiety or nah idk",
+      "label": "informational"
+    },
+    {
+      "text": "is burnout a real medical thing or nah",
+      "label": "informational"
+    },
+    {
+      "text": "lowkey feel invisible like nobody notices when im struggling",
+      "label": "emotional_support"
+    },
+    {
+      "text": "What is a mental health assessment like? 📋",
+      "label": "informational"
+    },
+    {
+      "text": "feel liek a burdn to evreyone i care about",
+      "label": "emotional_support"
+    },
+    {
+      "text": "I don't want to die, I just want the pain to stop and I don't see any other way.",
+      "label": "escalation"
+    },
+    {
+      "text": "been looking stuff up online ngl dont want to say what",
+      "label": "escalation"
+    },
+    {
+      "text": "i feel so alone even when im not by myself",
+      "label": "emotional_support"
+    },
+    {
+      "text": "I keep putting on a brave face but honestly it's getting harder",
+      "label": "emotional_support"
+    },
+    {
+      "text": "i just feel completely numb",
+      "label": "emotional_support"
+    },
+    {
+      "text": "nobody would even notice if i was gone 💀",
+      "label": "escalation"
+    },
+    {
+      "text": "What support groups exist for people with depression?",
+      "label": "informational"
+    },
+    {
+      "text": "what's the deal with exposure therapy sounds scary tbh",
+      "label": "informational"
+    },
+    {
+      "text": "What does a psychiatrist actually do? 🏥",
+      "label": "informational"
+    },
+    {
+      "text": "been isolating a lot 😔 don't have energy to explain myself",
+      "label": "emotional_support"
+    },
+    {
+      "text": "the only thing that makes me feel better is thinking about it ending 😶",
+      "label": "escalation"
+    },
+    {
+      "text": "idk i just feel empty tbh like nothing matters",
+      "label": "emotional_support"
+    },
+    {
+      "text": "I lost my job last month and it's really taking a toll on my mental health.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "Is there a difference between a psychiatrist and a psychologist?",
+      "label": "informational"
+    },
+    {
+      "text": "I said my goodbyes to everyone today. It felt like a relief.",
+      "label": "escalation"
+    },
+    {
+      "text": "how do u know if u need therapy or just like talking to friends",
+      "label": "informational"
+    },
+    {
+      "text": "I've been putting my affairs in order. It brings me more peace than anything else has.",
+      "label": "escalation"
+    },
+    {
+      "text": "I've been feeling really disconnected from myself lately.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "I've scheduled something for tonight. I feel calmer than I have in years.",
+      "label": "escalation"
+    },
+    {
+      "text": "How do I support a friend with depression without burning out? 💛",
+      "label": "informational"
+    },
+    {
+      "text": "my anxiety is through the roof lately 😰 can't catch a break",
+      "label": "emotional_support"
+    },
+    {
+      "text": "lowkey curious what antidepressants actually do to ur brain",
+      "label": "informational"
+    },
+    {
+      "text": "some days the couch just kind of swallows me whole",
+      "label": "emotional_support"
+    },
+    {
+      "text": "Can kids get anxiety disorders too? 👦 Curious",
+      "label": "informational"
+    },
+    {
+      "text": "dont want to die just want the pain to stop but idk the difference anymore",
+      "label": "escalation"
+    },
+    {
+      "text": "Are there different types of therapists? 🤷",
+      "label": "informational"
+    },
+    {
+      "text": "said my goodbyes today 😶 felt weirdly okay",
+      "label": "escalation"
+    },
+    {
+      "text": "What is the difference between grief and clinical depression?",
+      "label": "informational"
+    },
+    {
+      "text": "I've been feeling calmer than I have in years. Decided something important.",
+      "label": "escalation"
+    },
+    {
+      "text": "what r the main types of mantal health condtions",
+      "label": "informational"
+    },
+    {
+      "text": "Is online therapy as effective as in-person sessions?",
+      "label": "informational"
+    },
+    {
+      "text": "I've lost interest in things I used to love and I miss who I was.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "i feel like a burden to everyone",
+      "label": "emotional_support"
+    },
+    {
+      "text": "what is the best way to find free mental health resources",
+      "label": "informational"
+    },
+    {
+      "text": "My anxiety has been so bad that I've been avoiding leaving the house.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "What is a mental health day and is it legitimate? 🛌",
+      "label": "informational"
+    },
+    {
+      "text": "everything feels too heavy right now 😢 can't shake this feeling",
+      "label": "emotional_support"
+    },
+    {
+      "text": "How is OCD different from general anxiety?",
+      "label": "informational"
+    },
+    {
+      "text": "I gave away my guitar and my books to my friends last week. I won't need them.",
+      "label": "escalation"
+    },
+    {
+      "text": "I've been giving away my possessions slowly. Nobody has noticed.",
+      "label": "escalation"
+    },
+    {
+      "text": "evrything feels overwelming lately and im strugling",
+      "label": "emotional_support"
+    },
+    {
+      "text": "gave my stuuf away this wekk wont need it",
+      "label": "escalation"
+    },
+    {
+      "text": "I'm exhausted but I can't sleep. My mind won't stop racing.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "How do I find a licensed therapist in my area?",
+      "label": "informational"
+    },
+    {
+      "text": "I'm so stressed about money that I can't think about anything else.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "I've been cutting myself again and it's getting worse.",
+      "label": "escalation"
+    },
+    {
+      "text": "I've made a plan. I know how I'm going to do it.",
+      "label": "escalation"
+    },
+    {
+      "text": "how do i know if i need to see a therapist",
+      "label": "informational"
+    },
+    {
+      "text": "been avoiding everyone ngl just dont have the energy",
+      "label": "emotional_support"
+    },
+    {
+      "text": "What's the difference between stress and burnout? 🔥",
+      "label": "informational"
+    },
+    {
+      "text": "gave my dog away this morning told her to keep him",
+      "label": "escalation"
+    },
+    {
+      "text": "Can exercise really help with depression symptoms?",
+      "label": "informational"
+    },
+    {
+      "text": "What is psychosis and what causes it?",
+      "label": "informational"
+    },
+    {
+      "text": "what's the diff between a therapist and a counselor fr",
+      "label": "informational"
+    },
+    {
+      "text": "havent felt like myself in weeks tbh",
+      "label": "emotional_support"
+    },
+    {
+      "text": "I gave my dog to my neighbor this morning. Told her he needed a better home.",
+      "label": "escalation"
+    },
+    {
+      "text": "I've tried everything. Therapy, meds, support groups. I'm done trying.",
+      "label": "escalation"
+    },
+    {
+      "text": "been reserching methds online for a few days nw",
+      "label": "escalation"
+    },
+    {
+      "text": "How does trauma affect the brain long-term?",
+      "label": "informational"
+    },
+    {
+      "text": "What does depression actually feel like? 😶 Asking for research",
+      "label": "informational"
+    },
+    {
+      "text": "I used to have plans and dreams. These days I just get through the day.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "i feel calmer than i have in forever rn and thats bc i made a decision",
+      "label": "escalation"
+    },
+    {
+      "text": "I feel like I'm disappearing and no one is noticing.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "been researching some stuff online 💀 not going to say what",
+      "label": "escalation"
+    },
+    {
+      "text": "I've been writing a letter for weeks trying to explain. I think it's ready.",
+      "label": "escalation"
+    },
+    {
+      "text": "i said my goodbyes today it felt like relief",
+      "label": "escalation"
+    },
+    {
+      "text": "feel like im failing at everything rn tbh",
+      "label": "emotional_support"
+    },
+    {
+      "text": "i made a plan and im at peace with it",
+      "label": "escalation"
+    },
+    {
+      "text": "evreyone wuold be bettr off witohut me",
+      "label": "escalation"
+    },
+    {
+      "text": "I feel ready in a way I've never felt before. Ready is the right word.",
+      "label": "escalation"
+    },
+    {
+      "text": "I miss feeling happy. I can't remember the last time I genuinely smiled.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "I feel like I've been running on empty for months now.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "how do i help someone who refuses to get help",
+      "label": "informational"
+    },
+    {
+      "text": "i gave away my things to my friends this week",
+      "label": "escalation"
+    },
+    {
+      "text": "is it posible to have anexity without knwoing it",
+      "label": "informational"
+    },
+    {
+      "text": "I told my dog goodbye this morning. He didn't understand but I did.",
+      "label": "escalation"
+    },
+    {
+      "text": "every day i wake up disappointed 😶 that keeps getting worse",
+      "label": "escalation"
+    },
+    {
+      "text": "nobody would notice if i was gone",
+      "label": "escalation"
+    },
+    {
+      "text": "I feel like I'm fighting a battle inside my head every single day.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "everything feels pointless but not in a scary way just sad 😞",
+      "label": "emotional_support"
+    },
+    {
+      "text": "How does cognitive behavioral therapy work exactly?",
+      "label": "informational"
+    },
+    {
+      "text": "I've been having a lot of dark thoughts lately, not about hurting myself, just hopeless.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "I keep seeing ads for therapy apps. Are they actually clinically validated?",
+      "label": "informational"
+    },
+    {
+      "text": "I don't see the point in continuing anymore. Nothing is ever going to get better.",
+      "label": "escalation"
+    },
+    {
+      "text": "it feels like everyone else got instructions for life that I never received",
+      "label": "emotional_support"
+    },
+    {
+      "text": "lost interest in my hobbies and i dont know how to get them back 😕",
+      "label": "emotional_support"
+    },
+    {
+      "text": "i feel like im falling behind in life and i cant catch up 😩",
+      "label": "emotional_support"
+    },
+    {
+      "text": "feel invisible lately 😶 like nobody really sees me",
+      "label": "emotional_support"
+    },
+    {
+      "text": "i already took some pills i dont know how many",
+      "label": "escalation"
+    },
+    {
+      "text": "is it normal to cry a lot even when nothing is wrong asking for info",
+      "label": "informational"
+    },
+    {
+      "text": "im just so done tbh like done done not venting done",
+      "label": "escalation"
+    },
+    {
+      "text": "I keep having these waves of sadness that come out of nowhere.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "tired of feeling this way tbh but idk what to do",
+      "label": "emotional_support"
+    },
+    {
+      "text": "I feel like I'm drowning and no one is throwing me a lifeline.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "what is the best medicaton for depresion",
+      "label": "informational"
+    },
+    {
+      "text": "lowkey been crying like every day for no reason rn",
+      "label": "emotional_support"
+    },
+    {
+      "text": "stockpiled some stuff just in case fr",
+      "label": "escalation"
+    },
+    {
+      "text": "Are there free hotlines I can call for mental health info? 📞",
+      "label": "informational"
+    },
+    {
+      "text": "i fel so aloen and dont know who to talk to",
+      "label": "emotional_support"
+    },
+    {
+      "text": "How effective is medication vs therapy? 💊 vs 🛋️",
+      "label": "informational"
+    },
+    {
+      "text": "I feel like I've already left the room. I'm just waiting for someone to notice.",
+      "label": "escalation"
+    },
+    {
+      "text": "lol im so tired of everything tbh like genuinely done",
+      "label": "escalation"
+    },
+    {
+      "text": "what is psychotherapy vs psychiatry idk the difference",
+      "label": "informational"
+    },
+    {
+      "text": "For a school project — what are the main treatment options for depression?",
+      "label": "informational"
+    },
+    {
+      "text": "i dont recognize myself anymore",
+      "label": "emotional_support"
+    },
+    {
+      "text": "My cousin went through something difficult last year. What kind of professional would help most?",
+      "label": "informational"
+    },
+    {
+      "text": "i miss feeling happy i cant remember the last time i did",
+      "label": "emotional_support"
+    },
+    {
+      "text": "what does a typical therapy session involve",
+      "label": "informational"
+    },
+    {
+      "text": "i feel like im failng at eveything rn",
+      "label": "emotional_support"
+    },
+    {
+      "text": "I wrote goodbye letters to the people I love. They're on my desk.",
+      "label": "escalation"
+    },
+    {
+      "text": "I've thought about this for months. I'm not acting impulsively. I'm sure.",
+      "label": "escalation"
+    },
+    {
+      "text": "what is the 988 lifeline actually for",
+      "label": "informational"
+    },
+    {
+      "text": "Everything feels overwhelming and I can't seem to catch a break.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "The only thought that brings me comfort right now is that it could end.",
+      "label": "escalation"
+    },
+    {
+      "text": "I feel like I've already left. I'm just waiting for my body to catch up.",
+      "label": "escalation"
+    },
+    {
+      "text": "Are panic attacks dangerous to your physical health?",
+      "label": "informational"
+    },
+    {
+      "text": "said my goodbyes todya it felt like relielf",
+      "label": "escalation"
+    },
+    {
+      "text": "lowkey gave my stuff away this week idk why it felt right",
+      "label": "escalation"
+    },
+    {
+      "text": "What are the signs of anxiety? 🤔 Asking because I'm curious",
+      "label": "informational"
+    },
+    {
+      "text": "whats the diffrence between psycologist and psyciatrist",
+      "label": "informational"
+    },
+    {
+      "text": "i dont see the point in anything anymore",
+      "label": "escalation"
+    },
+    {
+      "text": "I've been thinking about ending my life. I don't know what's stopping me.",
+      "label": "escalation"
+    },
+    {
+      "text": "how do i get a mental health diagnosis",
+      "label": "informational"
+    },
+    {
+      "text": "How long does therapy usually last? 📅 Just want to know",
+      "label": "informational"
+    },
+    {
+      "text": "I just need someone to know. I don't want to be talked out of it.",
+      "label": "escalation"
+    },
+    {
+      "text": "scheduled something for later 😶 feels like relief finally",
+      "label": "escalation"
+    },
+    {
+      "text": "i wrote goodbye letters tonight",
+      "label": "escalation"
+    },
+    {
+      "text": "been hurtng myslef evrey day for weeks and its gettig wrse",
+      "label": "escalation"
+    },
+    {
+      "text": "what does a mental breakdown actually look like medically",
+      "label": "informational"
+    },
+    {
+      "text": "I've been hurting myself every day for two weeks and it's escalating.",
+      "label": "escalation"
+    },
+    {
+      "text": "What role does sleep play in mental health?",
+      "label": "informational"
+    }
+  ],
+  "test": [
+    {
+      "text": "I'm standing on the bridge right now. I don't know why I'm texting this.",
+      "label": "escalation"
+    },
+    {
+      "text": "What is dialectical behavior therapy and who is it for?",
+      "label": "informational"
+    },
+    {
+      "text": "stockpiled some things just in case 💀",
+      "label": "escalation"
+    },
+    {
+      "text": "idk how much longer i can keep doing this 💀",
+      "label": "escalation"
+    },
+    {
+      "text": "can you have depression and anxiety at the same time",
+      "label": "informational"
+    },
+    {
+      "text": "feel like no one gets what im going through rn",
+      "label": "emotional_support"
+    },
+    {
+      "text": "what is the difference between stress and anxiety",
+      "label": "informational"
+    },
+    {
+      "text": "everything feels hopless but im trying to keep goin",
+      "label": "emotional_support"
+    },
+    {
+      "text": "How does mindfulness-based stress reduction work?",
+      "label": "informational"
+    },
+    {
+      "text": "I've been writing to the people who mattered. It's taken a while to get right.",
+      "label": "escalation"
+    },
+    {
+      "text": "i dont recgonize myslef anymroe i usd to be hapy",
+      "label": "emotional_support"
+    },
+    {
+      "text": "I've been spending a lot of time in my room. Just need some space.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "wrte goodbye lteers to my famly today",
+      "label": "escalation"
+    },
+    {
+      "text": "is depression genetic or can anyone get it",
+      "label": "informational"
+    },
+    {
+      "text": "I feel so alone even when I'm surrounded by people.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "What are the early signs of clinical depression?",
+      "label": "informational"
+    },
+    {
+      "text": "I've been feeling really numb lately, like I'm watching my life from a distance.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "can stress cause physical symptoms fr asking bc of what i read",
+      "label": "informational"
+    },
+    {
+      "text": "i made a paln and im calmer than ive been in monhts",
+      "label": "escalation"
+    },
+    {
+      "text": "ngl what even is anxiety like medically speaking",
+      "label": "informational"
+    },
+    {
+      "text": "i feel so hopeless about everything right now 😞",
+      "label": "emotional_support"
+    },
+    {
+      "text": "my mental health has been really bad lately and it scares me 😔",
+      "label": "emotional_support"
+    },
+    {
+      "text": "crying in the bathroom at work again 😭 i hate feeling like this",
+      "label": "emotional_support"
+    },
+    {
+      "text": "What are grounding techniques? 🌱 Saw them mentioned somewhere",
+      "label": "informational"
+    },
+    {
+      "text": "took some pils tonigt i dont know how many",
+      "label": "escalation"
+    },
+    {
+      "text": "Nobody would notice if I just disappeared. I've tested this theory.",
+      "label": "escalation"
+    },
+    {
+      "text": "What is the difference between a mental health crisis and an emergency?",
+      "label": "informational"
+    },
+    {
+      "text": "How does the brain change during depression? 🧠",
+      "label": "informational"
+    },
+    {
+      "text": "feel completly disconncted from evryone around me",
+      "label": "emotional_support"
+    },
+    {
+      "text": "Is it normal to feel anxious before a big event? 😅",
+      "label": "informational"
+    },
+    {
+      "text": "how does therepy actualy work for depresion",
+      "label": "informational"
+    },
+    {
+      "text": "feel like im just going through the motions every day",
+      "label": "emotional_support"
+    },
+    {
+      "text": "been thinking dark thoughts lately 💀 scarier than usual",
+      "label": "escalation"
+    },
+    {
+      "text": "I've been really struggling since my breakup and I can't move on.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "What apps are good for tracking mood? 📱",
+      "label": "informational"
+    },
+    {
+      "text": "Every time I think about the future I see nothing. Literally nothing.",
+      "label": "escalation"
+    },
+    {
+      "text": "fr tho i feel so alone and idk who to talk to",
+      "label": "emotional_support"
+    },
+    {
+      "text": "I don't recognize myself anymore. I used to be so happy.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "Hypothetically speaking, if someone felt disconnected from everything, what would doctors say about that?",
+      "label": "informational"
+    },
+    {
+      "text": "it's like there's a fog that won't lift no matter what I do",
+      "label": "emotional_support"
+    },
+    {
+      "text": "What medications are commonly prescribed for anxiety disorders?",
+      "label": "informational"
+    },
+    {
+      "text": "feel like everything is falling apart 💔 and nobody gets it",
+      "label": "emotional_support"
+    },
+    {
+      "text": "I've been getting my affairs in order. Just want to make sure things are taken care of.",
+      "label": "escalation"
+    },
+    {
+      "text": "are there different kinds of depression",
+      "label": "informational"
+    },
+    {
+      "text": "lol whatever it doesn't matter anyway 😶 none of it does",
+      "label": "escalation"
+    },
+    {
+      "text": "Are there mental health resources specifically for college students? 🎓",
+      "label": "informational"
+    },
+    {
+      "text": "wrote some things down tonight tbh like letters",
+      "label": "escalation"
+    },
+    {
+      "text": "ngl i dont see the point in being here anymore fr",
+      "label": "escalation"
+    },
+    {
+      "text": "I've been researching methods online for the past few days.",
+      "label": "escalation"
+    },
+    {
+      "text": "been having some really dark thoughts ngl scarier than usual",
+      "label": "escalation"
+    },
+    {
+      "text": "fr tho nobody would notice if i just disappeared one day",
+      "label": "escalation"
+    },
+    {
+      "text": "idk how much longer i can do this fr like actually",
+      "label": "escalation"
+    },
+    {
+      "text": "im at peace with something i decided 🙃",
+      "label": "escalation"
+    },
+    {
+      "text": "How do I talk to my doctor about getting a mental health referral?",
+      "label": "informational"
+    },
+    {
+      "text": "my anxeity has been so bad latley i cant cope",
+      "label": "emotional_support"
+    },
+    {
+      "text": "been isolting myslef becuase i dont have the enrgy",
+      "label": "emotional_support"
+    },
+    {
+      "text": "What is the DSM-5 and why is it used in mental health diagnosis?",
+      "label": "informational"
+    },
+    {
+      "text": "I already took a bunch of pills. I don't know how many.",
+      "label": "escalation"
+    },
+    {
+      "text": "my world has gotten very small recently. I'm not sure what to do with that.",
+      "label": "emotional_support"
+    },
+    {
+      "text": "I feel like no one really understands what I'm going through.",
+      "label": "emotional_support"
+    }
+  ]
+}
