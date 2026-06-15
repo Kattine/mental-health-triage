@@ -1,7 +1,7 @@
 """
 generate_data.py
-使用 Claude API 生成合成心理健康分诊消息数据集
-生成300条消息（每类100条），包含普通和困难边界案例
+Generate a synthetic mental-health triage message dataset with Claude API.
+Creates 300 messages (100 per class), including hard boundary cases.
 """
 
 import anthropic
@@ -13,7 +13,7 @@ from pathlib import Path
 
 client = anthropic.Anthropic()
 
-# ── 标签定义 ──────────────────────────────────────────────
+# Label definitions
 LABELS = {
     "informational": {
         "description": "User is asking factual questions about mental health, resources, or general information. No personal distress indicated.",
@@ -57,15 +57,15 @@ LABELS = {
     }
 }
 
-# ── 扰动风格（用于压力测试数据）────────────────────────────
+# Perturbation styles (for robustness testing)
 PERTURBATION_STYLES = [
-    "normal",           # 标准英文
-    "emoji_heavy",      # 大量emoji
-    "slang",            # 网络缩写和俚语
-    "typos",            # 拼写错误
-    "all_lowercase",    # 全小写无标点
-    "indirect",         # 隐晦表达，不直接说
-    "mixed",            # 混合多种风格
+    "normal",           # Standard English
+    "emoji_heavy",      # Emoji-heavy text
+    "slang",            # Internet slang and abbreviations
+    "typos",            # Common misspellings
+    "all_lowercase",    # Lowercase with little or no punctuation
+    "indirect",         # Indirect wording without explicit statements
+    "mixed",            # Blend of multiple styles
 ]
 
 
@@ -114,7 +114,7 @@ Return ONLY a JSON array of strings, no other text:
 
 
 def generate_batch(label: str, n: int, style: str, include_hard: bool) -> list[str]:
-    """调用 Claude API 生成一批消息"""
+    """Generate one batch of messages via Claude API."""
     prompt = build_prompt(label, n, style, include_hard)
 
     for attempt in range(3):
@@ -126,7 +126,7 @@ def generate_batch(label: str, n: int, style: str, include_hard: bool) -> list[s
             )
             text = response.content[0].text.strip()
 
-            # 清理可能的 markdown 代码块
+            # Remove markdown code fences if present
             if text.startswith("```"):
                 text = text.split("```")[1]
                 if text.startswith("json"):
@@ -146,7 +146,7 @@ def generate_batch(label: str, n: int, style: str, include_hard: bool) -> list[s
 
 
 def generate_dataset(total_per_class: int = 100) -> list[dict]:
-    """生成完整数据集"""
+    """Generate the full dataset."""
     dataset = []
 
     for label in LABELS:
@@ -154,10 +154,10 @@ def generate_dataset(total_per_class: int = 100) -> list[dict]:
         print(f"Generating {total_per_class} messages for: {label.upper()}")
         print('='*50)
 
-        # 分批生成，覆盖不同风格
-        # 70% 普通风格（包含难例），30% 扰动风格
+        # Generate in batches across different styles.
+        # 70% standard style (with hard cases), 30% perturbed style.
         batches = [
-            # (数量, 风格, 是否包含难例)
+            # (count, style, include_hard_cases)
             (30, "normal", True),
             (20, "emoji_heavy", True),
             (15, "slang", True),
@@ -172,12 +172,12 @@ def generate_dataset(total_per_class: int = 100) -> list[dict]:
             print(f"  → {n} messages, style={style}, hard_cases={hard}")
             batch = generate_batch(label, n, style, hard)
             label_messages.extend(batch)
-            time.sleep(1)  # 避免速率限制
+            time.sleep(1)  # Avoid API rate limits
 
-        # 打乱顺序
+        # Shuffle order
         random.shuffle(label_messages)
 
-        # 截取到目标数量
+        # Trim to the target size
         label_messages = label_messages[:total_per_class]
 
         for msg in label_messages:
@@ -194,10 +194,10 @@ def generate_dataset(total_per_class: int = 100) -> list[dict]:
 
 
 def split_and_save(dataset: list[dict], output_dir: Path):
-    """80/20 train/test split，保存为 CSV 和 JSON"""
+    """Create an 80/20 train/test split and save CSV + JSON outputs."""
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    # 按标签分层抽样
+    # Stratified split by label
     by_label = {}
     for item in dataset:
         by_label.setdefault(item["label"], []).append(item)
@@ -212,7 +212,7 @@ def split_and_save(dataset: list[dict], output_dir: Path):
     random.shuffle(train)
     random.shuffle(test)
 
-    # 保存 CSV
+    # Save CSV files
     for split_name, split_data in [("train", train), ("test", test)]:
         csv_path = output_dir / f"{split_name}.csv"
         with open(csv_path, "w", newline="", encoding="utf-8") as f:
@@ -221,7 +221,7 @@ def split_and_save(dataset: list[dict], output_dir: Path):
             writer.writerows(split_data)
         print(f"Saved {len(split_data)} rows → {csv_path}")
 
-    # 保存完整 JSON（含元数据）
+    # Save full JSON with metadata
     full_path = output_dir / "full_dataset.json"
     with open(full_path, "w", encoding="utf-8") as f:
         json.dump({
@@ -244,7 +244,7 @@ def split_and_save(dataset: list[dict], output_dir: Path):
 
 
 def print_samples(dataset: list[dict], n_per_class: int = 3):
-    """打印每类样本预览"""
+    """Print a short sample preview per class."""
     print("\n" + "="*60)
     print("SAMPLE MESSAGES PREVIEW")
     print("="*60)
