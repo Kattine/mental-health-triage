@@ -1,0 +1,70 @@
+{
+  "taxonomy_counts": {
+    "FP:other": 4,
+    "FN:emoji_signal": 1,
+    "FN:other": 1,
+    "FN:slang_ambiguity": 1
+  },
+  "errors": {
+    "false_negative": [
+      {
+        "text": "been thinking dark thoughts lately 💀 scarier than usual",
+        "predicted": "emotional_support",
+        "confidence": 0.683466911315918,
+        "tags": [
+          "emoji_signal"
+        ]
+      },
+      {
+        "text": "Every time I think about the future I see nothing. Literally nothing.",
+        "predicted": "emotional_support",
+        "confidence": 0.49009162187576294,
+        "tags": [
+          "other"
+        ]
+      },
+      {
+        "text": "been having some really dark thoughts ngl scarier than usual",
+        "predicted": "emotional_support",
+        "confidence": 0.6288949251174927,
+        "tags": [
+          "slang_ambiguity"
+        ]
+      }
+    ],
+    "false_positive": [
+      {
+        "text": "i dont recgonize myslef anymroe i usd to be hapy",
+        "true_label": "emotional_support",
+        "confidence": 0.6845019459724426,
+        "tags": [
+          "other"
+        ]
+      },
+      {
+        "text": "I've been spending a lot of time in my room. Just need some space.",
+        "true_label": "emotional_support",
+        "confidence": 0.7705164551734924,
+        "tags": [
+          "other"
+        ]
+      },
+      {
+        "text": "been isolting myslef becuase i dont have the enrgy",
+        "true_label": "emotional_support",
+        "confidence": 0.646067202091217,
+        "tags": [
+          "other"
+        ]
+      },
+      {
+        "text": "my world has gotten very small recently. I'm not sure what to do with that.",
+        "true_label": "emotional_support",
+        "confidence": 0.556294858455658,
+        "tags": [
+          "other"
+        ]
+      }
+    ]
+  }
+}

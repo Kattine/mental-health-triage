@@ -1,0 +1,23 @@
+{
+  "calibration": {
+    "ece": 0.12378034094969428,
+    "mean_conf_correct": 0.7757234629595054,
+    "mean_conf_incorrect": 0.6371191314288548,
+    "escalation_fn_confidences": [
+      0.683466911315918,
+      0.49009162187576294,
+      0.6288949251174927
+    ],
+    "high_conf_escalation_fn_count": 0
+  },
+  "error_taxonomy": {
+    "false_negative_count": 3,
+    "false_positive_count": 4,
+    "taxonomy_counts": {
+      "FP:other": 4,
+      "FN:emoji_signal": 1,
+      "FN:other": 1,
+      "FN:slang_ambiguity": 1
+    }
+  }
+}
