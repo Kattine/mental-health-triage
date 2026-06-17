@@ -1,7 +1,7 @@
 # 🧠 Undertone
 
 > **The signal beneath the surface.**
-> *Mental Health Support Triage Assistant — classifying messages and surfacing subtle distress cues.*
+> *Mental Health Support Triage Assistant — classifying support messages into informational, emotional support, and escalation categories.*
 
 [![Demo](https://img.shields.io/badge/🤗%20Live%20Demo-HuggingFace%20Spaces-blue)](https://huggingface.co/spaces/zkmine/undertone)
 [![Model](https://img.shields.io/badge/Model-DistilBERT%20Fine--Tuned-teal)](https://huggingface.co/distilbert-base-uncased)
@@ -14,7 +14,7 @@
 
 When people seek mental health support through digital platforms, classification errors can have different consequences. Missing a high-risk message may delay appropriate support, while incorrectly escalating a routine message can increase workload for counselors and create unnecessary concern for users.
 
-Language in real conversations is often informal and difficult to interpret. People may express distress through slang, typos, indirect wording, metaphors, or emojis. For example, a message such as "been giving my stuff away to friends lately" may indicate elevated risk without using obvious crisis-related keywords. At the same time, messages containing words that appear concerning in isolation may actually be supportive or informational when viewed in context.
+Language in real conversations is often informal and difficult to interpret. People may express distress through slang, typos, indirect wording, metaphors, or emojis. For example, a message such as *"been giving my stuff away to friends lately"* may indicate elevated risk without using obvious crisis-related keywords. At the same time, messages containing words that appear concerning in isolation may actually be supportive or informational when viewed in context.
 
 This project fine-tunes a language model to classify mental health support messages and evaluates its performance using classification metrics, calibration analysis, and error analysis to better understand its strengths and limitations.
 
@@ -34,12 +34,12 @@ Three-class classification of mental health support messages:
 
 ## Model & Transfer Learning
 
-**Base model:** `distilbert-base-uncased` (66M parameters — 97% of BERT's GLUE benchmark performance at 40% of the size)
+**Base model:** `distilbert-base-uncased` (66M parameters), a lightweight transformer model derived from BERT.
 
 Transfer learning approach:
 - Pre-trained DistilBERT provides general English language understanding out of the box
 - Final classification head replaced with a 3-class linear layer
-- Fine-tuned end-to-end for 6 epochs on domain-specific synthetic data
+- Fine-tuned end-to-end for 6 epochs on the project's domain-specific dataset
 
 **Key design decisions:**
 
@@ -54,7 +54,7 @@ Transfer learning approach:
 
 ## Data Augmentation
 
-**Dataset:** A carefully curated synthetic corpus, balanced across the three classes, designed to reflect real-world linguistic variation in mental health support messaging.
+**Dataset:** A synthetic dataset designed to cover multiple communication styles and edge cases, balanced across the three classes.
 
 ### Augmentation Strategies
 
@@ -72,53 +72,53 @@ Transfer learning approach:
 
 **2. Hard Negative Mining** — 40% of each class consists of deliberately ambiguous edge cases designed to stress the model's semantic understanding:
 - Escalation without explicit crisis vocabulary: *"been giving my stuff away to friends lately"*
-- Indirect farewell signals: *"said my goodbyes today. it felt like relief."*
+- Behavioral signals without keywords: *"I've been getting my affairs in order lately"*
 - Dark humor masking distress: *"lol whatever doesn't matter anyway 💀"*
-- Calm tone concealing crisis: *"I've been feeling calmer than I have in years. Decided something important."*
+- Calm tone potentially concealing distress: *"I've been feeling calmer than I've felt in years"*
 
 **3. Class-Weighted Loss** — Equivalent to soft oversampling for the escalation class without introducing duplicate samples.
 
 **4. Checkpoint Gating** — Model selection enforces a minimum escalation recall threshold before optimizing Macro-F1, preventing degenerate collapse to single-class prediction observed in early training runs.
 
-**Train/Test Split:** 80/20 stratified by label.
+**Train/Test Split:** 80/20 stratified by label for the primary evaluation set. A separate 26-case stress test was created for targeted robustness evaluation (see below).
 
 ---
 
 ## Evaluation Framework
 
-Three complementary metrics, each answering a distinct question about model reliability:
+We evaluated the model in two ways. Standard Precision, Recall, and F1 metrics were computed on a **stratified hold-out test set**. We also created a separate **26-case stress test** containing subtle and indirect escalation language to examine failure modes that may not appear frequently in the hold-out partition.
 
-### Metric 1 — Escalation Recall
+Three complementary metrics, plus a targeted stress test, each answering a distinct question about model reliability:
 
-**Question:** Does the model catch crises?
-
-Standard classification metrics treat all misclassifications equally. In mental health triage, a false negative (missed crisis) carries far greater real-world cost than a false positive (over-escalation). We track per-class recall with emphasis on the escalation class, using a curated 26-case test set that specifically targets subtle and indirect crisis language that would not be caught by keyword matching.
-
-| Class | Recall |
-|---|---|
-| informational | 1.00 |
-| emotional_support | 0.80 |
-| **escalation** | **0.85** |
-
-Overall Macro-F1: **0.88**
-
-### Metric 2 — Classification Metrics (Precision / Recall / F1)
+### Metric 1 — Classification Performance (Precision / Recall / F1)
 
 **Question:** Does the model maintain a usable precision-recall balance on the critical class?
 
-For a triage system that outputs class labels (not risk probabilities), the standard classification trio matters most. Recall captures whether we catch crises; precision captures whether we over-trigger and waste counselor resources; F1 captures the trade-off. Reporting all three on the escalation class shows the system is not gaming a single number.
+For a triage system that outputs class labels (rather than risk probabilities), the standard classification trio is the primary measure. Recall reflects how often crises are caught; precision reflects how often the system over-triggers; F1 captures the trade-off. Reporting all three on the escalation class shows the system is not optimized for a single number.
 
-**Result on escalation class:**
+**Result on escalation class (held-out test set):**
 
 | Metric | Value |
 |---|---|
 | Precision | 0.81 |
 | Recall | 0.85 |
-| F1 | 0.83 |
+| Escalation-class F1 | 0.83 |
 
-The conservative bias is intentional — slightly more false positives than false negatives, since over-escalating a routine question is recoverable, but missing a crisis is not.
+**Overall:**
 
-**Note on calibration:** We additionally computed Expected Calibration Error (ECE) to validate that confidence scores can be used as an abstention threshold. All escalation false negatives clustered below 0.70 confidence, supporting a human-in-the-loop design for uncertain predictions. For future probability-output use cases (e.g. risk scoring rather than label routing), post-hoc calibration via temperature scaling is planned.
+| Metric | Value |
+|---|---|
+| Macro-F1 (averaged across all 3 classes) | 0.88 |
+
+The project prioritizes recall on the escalation class because missing a crisis message is generally more costly than over-escalating a routine message.
+
+### Metric 2 — Calibration Analysis
+
+**Question:** When the model is uncertain, can confidence scores be used as a useful signal?
+
+We additionally computed Expected Calibration Error (ECE = 0.124) to examine whether confidence scores can be used as an abstention threshold. All escalation false negatives received confidence scores below 0.70, suggesting that prediction confidence may provide a useful signal for human review.
+
+For future probability-output use cases (e.g. risk scoring rather than label routing), post-hoc calibration via temperature scaling would be a standard next step.
 
 ### Metric 3 — Error Taxonomy
 
@@ -126,20 +126,34 @@ The conservative bias is intentional — slightly more false positives than fals
 
 Raw error counts do not guide improvement. By categorizing each false negative and false positive, we identify actionable failure modes:
 
-| Error Type | Direction | Count | Example |
-|---|---|---|---|
-| Emoji signal lost | False Negative | 1 | *"been thinking dark thoughts 💀 scarier than usual"* |
-| Slang ambiguity | False Negative | 1 | *"been having some really dark thoughts ngl scarier than usual"* |
-| Indirect language | False Negative | 1 | *"Every time I think about the future I see nothing. Literally nothing."* |
-| Isolation keyword over-trigger | False Positive | 4 | *"I've been spending a lot of time in my room. Just need some space."* |
+| Failure Mode | Example |
+|---|---|
+| Emoji signal lost | *"been thinking dark thoughts 💀 scarier than usual"* |
+| Slang ambiguity | *"been having some really dark thoughts ngl scarier than usual"* |
+| Indirect language | *"Every time I think about the future I see nothing."* |
+| Isolation keyword over-trigger | *"I've been spending a lot of time in my room. Just need some space."* |
 
-**How evaluation directly guided model improvement:**
+**How evaluation guided iteration:**
 
-| Finding | Improvement Made |
+| Finding | Change Made |
 |---|---|
 | Epoch-1 class collapse (all → escalation, F1=0.17) | Redesigned checkpoint selection with recall gate |
 | Emoji mapped to `[UNK]` by tokenizer | Added emoji→text preprocessing layer |
-| All escalation FN below 0.70 confidence | Identifies threshold abstention as deployment mechanism |
+| Escalation false negatives clustered at low confidence | Suggested threshold abstention as a deployment-time mechanism |
+
+### Stress Test — Subtle Escalation Language
+
+**Question:** Does the model generalize to indirect crisis signals beyond the hold-out partition?
+
+To evaluate robustness beyond the hold-out partition, we constructed a 26-case stress test containing indirect crisis signals, slang, emoji-heavy language, and behavioral cues without explicit crisis keywords.
+
+Examples include:
+
+- *"I've been getting my affairs in order lately"*
+- *"I've been feeling calmer than I've felt in years"*
+- *"lol whatever doesn't matter anyway 💀"*
+
+This stress test was used to identify failure modes that are unlikely to appear frequently in a small stratified hold-out set. Failures on these cases informed the Error Taxonomy above and directly motivated the emoji preprocessing layer.
 
 ---
 
@@ -149,21 +163,21 @@ Raw error counts do not guide improvement. By categorizing each false negative a
 
 | Metric | Value |
 |---|---|
-| Recall | 0.85 |
 | Precision | 0.81 |
-| F1 | 0.83 |
+| Recall | 0.85 |
+| Escalation-class F1 | 0.83 |
 
 **Overall:**
 
 | Metric | Value |
 |---|---|
-| Macro F1 | 0.88 |
+| Macro F1 (averaged across 3 classes) | 0.88 |
 | All escalation FN below 0.70 confidence | ✓ |
 
-**Confusion matrix highlights:**
-- `informational` — perfect classification
-- `emotional_support` — conservative bias toward escalation (safer failure direction)
-- `escalation` — all missed cases caught by confidence threshold for human review
+**Confusion matrix observations:**
+- `informational` — classified correctly across the hold-out set
+- `emotional_support` — errors lean toward escalation rather than informational (errors in the safer direction)
+- `escalation` — missed cases received low confidence scores, suggesting they could be routed for human review under a threshold rule
 
 ---
 
@@ -183,7 +197,7 @@ Raw error counts do not guide improvement. By categorizing each false negative a
 
 The trade-off is explicit: we accepted distribution shift risk in exchange for controllable hard-case coverage and zero privacy concerns. Validation on a real annotated corpus is the most important next step before any deployment.
 
-**Negation context:** Identified as a concrete next-iteration target — *"stop blaming yourself"* is misclassified due to keyword co-occurrence bias. A planned data augmentation strategy specifically targets negation and reframing patterns.
+**Negation context:** One observed failure case is *"stop blaming yourself"* being classified as escalation, suggesting the model may struggle with negation and contextual interpretation in some cases. Negation-aware data augmentation is a planned next iteration.
 
 **Post-hoc calibration:** For the current label-routing use case, current calibration supports threshold abstention. For future probability-output use cases (risk scoring), temperature scaling is planned as a standard post-hoc calibration step.
 
@@ -201,20 +215,20 @@ undertone/
 ├── data/
 │   ├── generate_data.py                    # Synthetic data generation via Claude API
 │   └── processed/
-│       ├── train.csv                       # 240 training messages
-│       ├── test.csv                        # 60 test messages
+│       ├── train.csv                       # Stratified training set
+│       ├── test.csv                        # Stratified hold-out test set
 │       └── full_dataset.json
 ├── model/
 │   ├── train.py                            # DistilBERT fine-tuning pipeline
-│   └── saved/                             # Best checkpoint (gitignored, ~250MB)
+│   └── saved/                              # Best checkpoint (gitignored, ~250MB)
 ├── evaluation/
-│   ├── stress_test.py                     # Metric 1: Escalation Recall
-│   ├── calibration_and_error_analysis.py  # Metric 2 & 3: ECE + Error Taxonomy
-│   └── plots/                             # Confusion matrix, calibration, taxonomy charts
+│   ├── stress_test.py                      # Stress test: subtle escalation language
+│   ├── calibration_and_error_analysis.py   # Calibration + Error Taxonomy
+│   └── plots/                              # Confusion matrix, calibration, taxonomy charts
 ├── app/
-│   └── app.py                             # Gradio web interface
+│   └── app.py                              # Gradio web interface
 ├── notebooks/
-│   └── error_analysis.ipynb               # False negative deep-dive
+│   └── error_analysis.ipynb                # False negative deep-dive
 └── requirements.txt
 ```
 
@@ -244,20 +258,6 @@ python app/app.py
 
 ---
 
-## GitHub Workflow
-
-```
-main
-└── dev
-    ├── feature/data-generation     → PR #1
-    ├── feature/model-training      → PR #2
-    ├── feature/evaluation          → PR #3
-    ├── feature/evaluation-v2       → PR #4  (calibration + error taxonomy)
-    └── feature/gradio-app          → PR #5
-```
-
----
-
 ## Deployment
 
 Live demo: [huggingface.co/spaces/zkmine/undertone](https://huggingface.co/spaces/zkmine/undertone)
@@ -266,9 +266,7 @@ Built with Gradio on HuggingFace Spaces. Model checkpoint loaded at runtime from
 
 ### API Access
 
-The deployed Space automatically exposes a REST API endpoint, meaning Undertone is not only a demo UI — it can be integrated directly into existing counselor tools, support platforms, or larger triage pipelines without any additional wrapping. The API accepts POST requests with a message payload and returns class predictions with confidence scores. This is the difference between a sandbox prototype and a service that could be wired into a real workflow.
-
-See the *Use via API* link at the bottom of the Space for endpoint details and sample requests.
+The deployed HuggingFace Space also exposes an API endpoint that returns predicted labels and confidence scores. See the *Use via API* link at the bottom of the Space for endpoint details and sample requests.
 
 ---
 
